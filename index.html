@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Laxmi Collection | Luxury Cosmetics & Jewelry in Ahilyanagar</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-cream: #FDFBF9;
+            --nude-pink: #EBC7C7;
+            --nude-brown: #D2B48C;
+            --gold: #D4AF37;
+            --deep-black: #1A1A1A;
+            --white: #FFFFFF;
+            --soft-shadow: 0 10px 30px rgba(210, 180, 140, 0.1);
+            --glass-bg: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.4);
+        }
+
+        * { box-sizing: border-box; }
+        html, body { scroll-behavior: smooth; overflow-x: hidden; width: 100%; }
+
+        body {
+            margin: 0; font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-cream); color: var(--deep-black); line-height: 1.6;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Header Styling */
+        header {
+            text-align: center; padding: 60px 20px;
+            background: linear-gradient(to bottom, #F5EEE6, var(--bg-cream));
+        }
+
+        .shop-logo { 
+            width: 160px; height: 160px; border-radius: 50%; 
+            box-shadow: var(--soft-shadow); margin-bottom: 20px; 
+            object-fit: cover; border: 5px solid white; 
+        }
+
+        h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 6vw, 3.5rem); margin: 10px 0; color: #333; }
+        .location-tag { text-transform: uppercase; letter-spacing: 4px; font-size: 0.75rem; color: var(--nude-brown); font-weight: 700; }
+
+        /* Highlight Section */
+        .center-highlight { padding: 40px 20px; text-align: center; background: #fff; border-top: 1px solid #f0f0f0; }
+        .est-text { font-size: 0.8rem; letter-spacing: 5px; color: var(--nude-brown); font-weight: 700; }
+        .consult-text { font-family: 'Playfair Display', serif; font-size: clamp(1.6rem, 5vw, 2.5rem); font-weight: 700; margin: 15px auto; }
+        .center-divider { width: 50px; height: 3px; background: var(--nude-pink); margin: 0 auto; }
+
+        /* NEW: Consultation Details Styling */
+        .consultation-details {
+            max-width: 900px;
+            margin: 30px auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            padding: 0 20px;
+        }
+        .consult-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid #f0f0f0;
+            transition: transform 0.3s ease;
+        }
+        .consult-card:hover { transform: translateY(-5px); }
+        .consult-card h3 { font-family: 'Playfair Display', serif; color: var(--nude-brown); margin-bottom: 10px; }
+        .consult-card p { font-size: 0.9rem; color: #666; }
+
+        /* Offer Banner */
+        .offer-banner {
+            background: linear-gradient(135deg, #FFF5F5 0%, #FFF 100%);
+            padding: 40px 20px; text-align: center; border: 2px dashed var(--nude-pink);
+            margin: 20px; border-radius: 30px;
+        }
+        .offer-title { font-family: 'Playfair Display', serif; font-size: clamp(1.5rem, 4vw, 2.2rem); color: #d63384; margin-bottom: 15px; }
+        
+        .brand-offers-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 20px 0; }
+        .brand-promo-pill { 
+            background: #fff; border: 1px solid var(--nude-pink); color: #d63384; 
+            padding: 10px 18px; border-radius: 50px; font-size: 0.8rem; font-weight: 700; 
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.05); 
+        }
+
+        /* Buttons */
+        .btn { display: inline-block; padding: 16px 25px; text-decoration: none; border-radius: 50px; font-weight: 600; margin: 8px; transition: 0.3s; border: none; font-size: 0.9rem; cursor: pointer; }
+        .wa-btn { background: #25D366; color: white; }
+        .call-btn { background: var(--nude-brown); color: white; }
+        .insta-follow-btn { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); color: white; }
+        .google-review-btn { background: #4285F4; color: white; }
+
+        /* Brand Grid */
+        .brand-section { padding: 60px 20px; text-align: center; background: #fff; }
+        .search-input { width: 100%; max-width: 400px; padding: 15px 25px; border-radius: 50px; border: 1px solid var(--nude-pink); outline: none; margin-bottom: 30px; font-family: inherit; }
+        
+        .brand-container { max-height: 520px; overflow: hidden; transition: 0.8s ease; position: relative; }
+        .brand-container.expanded { max-height: 5000px; }
+        .brand-overlay { position: absolute; bottom: 0; left: 0; width: 100%; height: 100px; background: linear-gradient(transparent, #fff); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 10px; }
+        
+        .brand-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 10px; max-width: 1100px; margin: 0 auto; }
+        .brand-card { background: var(--white); border: 1px solid #eee; padding: 15px 10px; border-radius: 15px; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; }
+        .brand-logo-img { width: 100%; height: 40px; object-fit: contain; margin-bottom: 5px; }
+
+        /* Jewelry Section */
+        .jewelry-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 15px; max-width: 1100px; margin: 30px auto; }
+        .jewelry-item { background: white; border-radius: 20px; overflow: hidden; border: 1px solid #f0f0f0; box-shadow: 0 4px 15px rgba(0,0,0,0.02); }
+        .jewelry-img { width: 100%; aspect-ratio: 3/4; object-fit: cover; }
+        .jewelry-info { padding: 15px; text-align: center; }
+        .jewelry-price { color: var(--gold); font-weight: 700; font-size: 1.1rem; display: block; }
+        .filter-btn { padding: 10px 20px; border: 1px solid var(--nude-pink); background: white; border-radius: 50px; margin: 5px; cursor: pointer; font-weight: 600; font-size: 0.8rem; }
+        .filter-btn.active { background: var(--nude-brown); color: white; border-color: var(--nude-brown); }
+
+        /* Owner Section */
+        .owner-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; max-width: 900px; margin: 30px auto; padding: 0 10px; }
+        .owner-card { text-align: center; }
+        .owner-img { width: 100px; height: 100px; border-radius: 50%; border: 3px solid #fff; box-shadow: var(--soft-shadow); object-fit: cover; }
+        .full-name { display: block; margin-top: 8px; font-size: 0.9rem; font-weight: 700; }
+        .role-title { color: var(--gold); font-size: 0.65rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; }
+
+        /* Footer & Status */
+        .timing-badge { background: #fff; border: 1px solid var(--nude-pink); padding: 15px; border-radius: 20px; display: inline-block; margin: 20px 0; }
+        .dot { height: 10px; width: 10px; border-radius: 50%; display: inline-block; margin-right: 5px; }
+        .dot-green { background: #25D366; box-shadow: 0 0 8px #25D366; }
+        .dot-red { background: #ff4d4d; }
+        
+        .wa-widget { position: fixed; bottom: 20px; left: 20px; z-index: 100; }
+        .wa-btn-float { background: #25D366; color: white; width: 55px; height: 55px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 1.5rem; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+
+        footer { padding: 30px; background: var(--deep-black); color: #666; text-align: center; font-size: 0.8rem; }
+
+        @media (max-width: 600px) {
+            .brand-grid { grid-template-columns: repeat(3, 1fr); }
+            .jewelry-grid { grid-template-columns: repeat(2, 1fr); }
+            .owner-img { width: 85px; height: 85px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <img src="logo.jpeg" class="shop-logo" alt="Laxmi Collection Logo" onerror="this.src='https://via.placeholder.com/160x160?text=LC'">
+        <br><span class="location-tag">MG Road • Ahilyanagar</span>
+        <h1>Laxmi Collection</h1>
+        <p style="font-family: 'Playfair Display'; font-style: italic; color: #777; margin: 5px 0;">25 Years of Authentic Beauty.</p>
+        <div style="margin-top:15px;">
+            <a href="tel:+917744967469" class="btn call-btn">📞 Call Store</a>
+            <a href="https://wa.me/917744967469" class="btn wa-btn">💬 WhatsApp</a>
+        </div>
+    </header>
+
+    <section class="center-highlight">
+        <span class="est-text">ESTABLISHED 1999</span>
+        <h2 class="consult-text">Expert Skin & Shade Consultations</h2>
+        <div class="center-divider"></div>
+        
+        <div class="consultation-details">
+            <div class="consult-card">
+                <h3>✨ Personalized Skin Analysis</h3>
+                <p>Not sure which serum or moisturizer suits you? Our experts analyze your skin type (oily, dry, or combination) to recommend the perfect skincare routine from brands like Cetaphil, Dot & Key, and Derma Co.</p>
+            </div>
+            <div class="consult-card">
+                <h3>💄 Perfect Shade Matching</h3>
+                <p>Say goodbye to the wrong foundation! Get a professional swatch test to find your exact match across luxury brands like MAC, Huda Beauty, and Lakmé. We ensure you leave with the glow you deserve.</p>
+            </div>
+            <div class="consult-card">
+                <h3>👰 Bridal & Occasion Styling</h3>
+                <p>Planning for a special day? Let our consultants help you pick the right jewelry sets and long-lasting makeup products to ensure you look stunning from morning to night.</p>
+            </div>
+        </div>
+        
+        <p style="font-size: 0.9rem; color: var(--nude-brown); font-weight: 600; margin-top: 10px;">Visit us today for a complimentary consultation.</p>
+    </section>
+
+    <section class="offer-banner">
+        <h2 class="offer-title">Exclusive Brand Offers! 🏷️</h2>
+        <div class="brand-offers-list" id="activeOffersList"></div>
+        
+        <div class="center-divider" style="margin: 20px auto; opacity: 0.2;"></div>
+        
+        <h2 class="offer-title" style="font-size: 1.3rem;">Get a FREE Sheet Mask! 🎁</h2>
+        <p style="font-size: 0.9rem; margin-bottom: 20px;">Support us online and grab a gift on your next visit!</p>
+        
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;">
+            <a href="https://instagram.com/laxmi_ahilyanagar" target="_blank" class="btn insta-follow-btn">📸 Follow & Like 10 Posts</a>
+            <a href="https://g.page/r/CTPYsE-V-64bEBM/review" target="_blank" class="btn google-review-btn">⭐ Review us on Google</a>
+        </div>
+        
+        <p style="font-size: 0.75rem; color: #999; margin-top: 15px; text-decoration: underline; cursor: pointer;" onclick="document.getElementById('tncBox').style.display='block'">*Terms & Conditions Apply</p>
+        <div id="tncBox" style="display:none; font-size: 0.75rem; color: #888; margin-top: 10px; background: #fff; padding: 10px; border-radius: 10px;">
+            Visit store 7 days after following • Show proof at counter • Valid for 1 person only.
+        </div>
+    </section>
+
+    <section class="brand-section">
+        <h2 style="font-family: 'Playfair Display';">Our Premium Brands</h2>
+        <input type="text" id="brandSearch" class="search-input" placeholder="Search brands (e.g. MAC, Lakme...)" onkeyup="filterBrands()">
+        
+        <div class="brand-container" id="brandContainer">
+            <div class="brand-grid" id="brandGrid"></div>
+            <div class="brand-overlay" id="brandOverlay">
+                <button onclick="toggleBrands()" class="btn call-btn" id="toggleBtn" style="font-size: 0.8rem;">View All 50+ Brands</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="center-highlight" id="jewelry" style="background: var(--bg-cream);">
+        <h2 class="consult-text">Jewelry Gallery</h2>
+        <div class="filter-container">
+            <button class="filter-btn active" onclick="filterJewelry('all', this)">All</button>
+            <button class="filter-btn" onclick="filterJewelry('earring', this)">Earrings</button>
+            <button class="filter-btn" onclick="filterJewelry('necklace', this)">Necklaces</button>
+            <button class="filter-btn" onclick="filterJewelry('bangles', this)">Bangles</button>
+            <button class="filter-btn" onclick="filterJewelry('ring', this)">Ring</button>
+        </div>
+        
+        <div class="jewelry-grid">
+            <div class="jewelry-item" data-cat="earring"><img src="jwellery pics/1.jpeg" class="jewelry-img" onerror="this.src='https://via.placeholder.com/300x400'"><div class="jewelry-info"><span class="jewelry-price">₹499+</span></div></div>
+            <div class="jewelry-item" data-cat="necklace"><img src="jwellery pics/2.jpeg" class="jewelry-img" onerror="this.src='https://via.placeholder.com/300x400'"><div class="jewelry-info"><span class="jewelry-price">₹499+</span></div></div>
+            <div class="jewelry-item" data-cat="earring"><img src="jwellery pics/3.jpeg" class="jewelry-img" onerror="this.src='https://via.placeholder.com/300x400'"><div class="jewelry-info"><span class="jewelry-price">₹499+</span></div></div>
+            <div class="jewelry-item" data-cat="bangles"><img src="jwellery pics/4.jpeg" class="jewelry-img" onerror="this.src='https://via.placeholder.com/300x400'"><div class="jewelry-info"><span class="jewelry-price">₹499+</span></div></div>
+            <div class="jewelry-item" data-cat="earring"><img src="jwellery pics/5.jpeg" class="jewelry-img" onerror="this.src='https://via.placeholder.com/300x400'"><div class="jewelry-info"><span class="jewelry-price">₹499+</span></div></div>
+            <div class="jewelry-item" data-cat="necklace"><img src="jwellery pics/6.jpeg" class="jewelry-img" onerror="this.src='https://via.placeholder.com/300x400'"><div class="jewelry-info"><span class="jewelry-price">₹499+</span></div></div>
+            <div class="jewelry-item" data-cat="ring"><img src="jwellery pics/12.jpeg" class="jewelry-img" onerror="this.src='https://via.placeholder.com/300x400'"><div class="jewelry-info"><span class="jewelry-price">₹499+</span></div></div>
+            <div class="jewelry-item" data-cat="earring"><img src="jwellery pics/7.jpeg" class="jewelry-img" onerror="this.src='https://via.placeholder.com/300x400'"><div class="jewelry-info"><span class="jewelry-price">₹499+</span></div></div>
+            <div class="jewelry-item" data-cat="bangles"><img src="jwellery pics/8.jpeg" class="jewelry-img" onerror="this.src='https://via.placeholder.com/300x400'"><div class="jewelry-info"><span class="jewelry-price">₹499+</span></div></div>
+            <div class="jewelry-item" data-cat="necklace"><img src="jwellery pics/9.jpeg" class="jewelry-img" onerror="this.src='https://via.placeholder.com/300x400'"><div class="jewelry-info"><span class="jewelry-price">₹499+</span></div></div>
+            <div class="jewelry-item" data-cat="earring"><img src="jwellery pics/10.jpeg" class="jewelry-img" onerror="this.src='https://via.placeholder.com/300x400'"><div class="jewelry-info"><span class="jewelry-price">₹499+</span></div></div>
+             <div class="jewelry-item" data-cat="necklace"><img src="jwellery pics/11.jpeg" class="jewelry-img" onerror="this.src='https://via.placeholder.com/300x400'"><div class="jewelry-info"><span class="jewelry-price">₹499+</span></div></div>
+
+        </div>
+    </section>
+
+    <section class="center-highlight">
+        <h2 style="font-family: 'Playfair Display'; margin-bottom: 20px;">The Leadership Team</h2>
+        <div class="owner-grid">
+            <div class="owner-card"><img src="prakashsachdev.jpeg" class="owner-img" onerror="this.src='https://via.placeholder.com/100'"><span class="full-name">Prakash Sachdev</span><span class="role-title">Founder</span></div>
+            <div class="owner-card"><img src="shamdodeja.jpeg" class="owner-img" onerror="this.src='https://via.placeholder.com/100'"><span class="full-name">Sham Dodeja</span><span class="role-title">Founder</span></div>
+            <div class="owner-card"><img src="devsachdev.jpeg" class="owner-img" onerror="this.src='https://via.placeholder.com/100'"><span class="full-name">Dev Sachdev</span><span class="role-title">Director</span></div>
+            <div class="owner-card"><img src="sujaldodeja.jpeg" class="owner-img" onerror="this.src='https://via.placeholder.com/100'"><span class="full-name">Sujal Dodeja</span><span class="role-title">Director</span></div>
+        </div>
+    </section>
+
+    <section class="center-highlight" style="background: #fff;">
+        <h3 style="font-family: 'Playfair Display'; font-size: 1.5rem;">Visit Our Boutique</h3>
+        <div class="timing-badge">
+            <div id="store-status"></div>
+            <p style="margin:5px 0; font-weight:700;">10:00 AM – 9:00 PM</p>
+            <span style="font-size: 0.7rem; color: var(--nude-brown); font-weight:700;">OPEN 365 DAYS</span>
+        </div>
+        <p style="font-size: 0.9rem; max-width: 300px; margin: 0 auto;">SHOP 1, Kalpaataru Complex, Mocchi Galli, MG Road, Ahilyanagar</p>
+        <div style="margin-top: 20px;">
+            <a href="https://g.page/r/CTPYsE-V-64bEBM/" target="_blank" class="btn call-btn" style="width: 80%; max-width: 300px;">📍 Get Directions</a>
+        </div>
+    </section>
+
+    <div class="wa-widget">
+        <a href="https://wa.me/917744967469" class="wa-btn-float">💬</a>
+    </div>
+
+    <footer><p>© 2026 Laxmi Collection | Serving Beauty Since 1999</p></footer>
+
+    <script>
+        const brandData = [
+            { name: "Armaf", offer: "20% OFF" }, { name: "Swiss Beauty", offer: "20% OFF" }, { name: "Mamaearth", offer: "15% OFF" },
+            { name: "Aroma Leaves", offer: "10% OFF" }, { name: "Lakme", offer: "10% OFF" }, { name: "Aroma Magic", offer: "20% OFF" },
+            { name: "CFS", offer: "20% OFF" }, { name: "Cetaphil", offer: "20% OFF" }, { name: "Colorbar", offer: "20% OFF" },
+            { name: "Derma Co", offer:"20% OFF"}, { name: "Dot & Key", offer: "20% OFF" }, { name: "Dove", offer: null },
+            { name: "Dr.Rashel", offer: "20% OFF"}, { name: "Dr.Shets", offer: "20% OFF" }, { name: "Faces Canada", offer: "20% OFF" },
+            { name: "Fix Derma", offer: "10% OFF" }, { name: "Flika", offer: "10% OFF" }, { name: "Fogg", offer: null },
+            { name: "Forever 52", offer: "10% OFF" }, { name: "Garnier", offer: null }, { name: "Ghar", offer: "20% OFF" },
+            { name: "Gubb", offer: "10% OFF" }, { name: "Huda Beauty", offer: "20% OFF" }, { name: "Hyphen", offer: "10% OFF"},
+            { name: "Ikonic", offer: "34% OFF" }, { name: "Insight", offer: "20%-50% OFF" }, { name: "Loreal", offer: null },
+            { name: "Mac", offer: "10% OFF" }, { name: "Matrix", offer: "20% OFF" }, { name: "mCaffeine", offer: "20% OFF" },
+            { name: "Maybelline", offer: "25-50% OFF" }, { name: "Nivea", offer: "10% OFF" }, { name: "Nykaa", offer: "10% OFF" },
+            { name: "Oshea", offer: "10% OFF" }, { name: "PAC", offer: "10% OFF" }, { name: "Pilgrim", offer: "20% OFF" },
+            { name: "Plix", offer: "20% OFF" }, { name: "Ramsons", offer: "20% OFF" }, { name: "Renee", offer: "15% OFF" },
+            { name: "Rexona", offer: null }, { name: "Schwarzkopf", offer: "10% OFF" }, { name: "Sugar", offer: "10% OFF" },
+            { name: "Sugar Pop", offer: "10% OFF" }, { name: "Syska", offer: "10%-25% OFF" }, { name: "The Body Care", offer: "25%-60% OFF" },
+            { name: "Titan", offer: "10% OFF" }, { name: "TRESemme", offer: null }, { name: "UrbanYog", offer: "UPTO 70% OFF" },
+            { name: "Vaseline", offer: null }, { name: "Vega", offer: "10% OFF" }, { name: "Yardley", offer: null }
+        ];
+
+        const grid = document.getElementById('brandGrid');
+        const offerBannerList = document.getElementById('activeOffersList');
+        
+        brandData.forEach(brand => {
+            const card = document.createElement('div'); 
+            card.className = 'brand-card';
+            const file = brand.name.toLowerCase().replace(/\s+/g, '').replace(/\./g, '');
+            
+            let badgeHTML = brand.offer ? `<span style="position:absolute; top:0; right:0; background:#ff4d4d; color:white; font-size:0.55rem; padding:2px 5px; border-radius:0 10px 0 10px; font-weight:bold;">${brand.offer}</span>` : '';
+            
+            card.innerHTML = `${badgeHTML}<img src="logos/${file}.png" class="brand-logo-img" loading="lazy" onerror="this.src='https://via.placeholder.com/80x40?text=${brand.name}'"><span style="font-size:0.6rem; font-weight:700; color:#555;">${brand.name}</span>`;
+            grid.appendChild(card);
+
+            if(brand.offer) {
+                const pill = document.createElement('span');
+                pill.className = 'brand-promo-pill';
+                pill.innerText = `✨ ${brand.name}: ${brand.offer}`;
+                offerBannerList.appendChild(pill);
+            }
+        });
+
+        function filterBrands() {
+            const val = document.getElementById('brandSearch').value.toUpperCase();
+            const cards = document.getElementsByClassName('brand-card');
+            const cont = document.getElementById('brandContainer');
+            const overlay = document.getElementById('brandOverlay');
+
+            if(val.length > 0) {
+                cont.style.maxHeight = "none";
+                overlay.style.display = "none";
+            } else {
+                if(!cont.classList.contains('expanded')) {
+                    cont.style.maxHeight = "520px";
+                    overlay.style.display = "flex";
+                }
+            }
+
+            for (let i = 0; i < cards.length; i++) {
+                cards[i].style.display = cards[i].innerText.toUpperCase().includes(val) ? "" : "none";
+            }
+        }
+
+        function toggleBrands() {
+            const cont = document.getElementById('brandContainer');
+            const btn = document.getElementById('toggleBtn');
+            cont.classList.toggle('expanded');
+            const isExpanded = cont.classList.contains('expanded');
+            cont.style.maxHeight = isExpanded ? "5000px" : "520px";
+            btn.innerText = isExpanded ? 'Show Less' : 'View All 50+ Brands';
+        }
+
+        function filterJewelry(category, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.jewelry-item').forEach(item => {
+                item.style.display = (category === 'all' || item.getAttribute('data-cat') === category) ? "block" : "none";
+            });
+        }
+
+        function updateStatus() {
+            const now = new Date();
+            const options = { timeZone: 'Asia/Kolkata', hour: 'numeric', hour12: false };
+            const hour = parseInt(new Intl.DateTimeFormat('en-US', options).format(now));
+            const status = document.getElementById('store-status');
+            
+            if (hour >= 10 && hour < 21) {
+                status.innerHTML = '<span class="dot dot-green"></span> <span style="color:#25D366; font-weight:700; font-size:0.9rem;">OPEN NOW</span>';
+            } else {
+                status.innerHTML = '<span class="dot dot-red"></span> <span style="color:#ff4d4d; font-weight:700; font-size:0.9rem;">CLOSED NOW</span>';
+            }
+        }
+
+        updateStatus();
+        setInterval(updateStatus, 60000);
+    </script>
+</body>
+</html>
